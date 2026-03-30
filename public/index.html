@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelaCore Example Store</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-card">
+        <div>
+          <p class="eyebrow">Merchant Test App</p>
+          <h1>HelaCore Example Store</h1>
+          <p class="hero-copy">
+            A standalone sample checkout for testing both HelaCore SDK and custom payment-intent integrations
+            across different country and currency pairs, including cross-market combinations.
+          </p>
+        </div>
+        <div class="hero-meta" id="environmentMeta"></div>
+      </header>
+
+      <main class="layout-grid">
+        <section class="panel panel-wide">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Shared Checkout Inputs</p>
+              <h2>Order Setup</h2>
+            </div>
+            <div class="pill-note" id="configStatus">Loading configuration…</div>
+          </div>
+
+          <div class="result-card hidden" id="redirectNotice"></div>
+
+          <div class="form-grid">
+            <label>
+              <span>Country</span>
+              <select id="countrySelect"></select>
+            </label>
+            <label>
+              <span>Currency</span>
+              <select id="currencySelect"></select>
+            </label>
+            <label>
+              <span>Amount</span>
+              <input id="amountInput" type="number" min="1" step="0.01" value="10" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input id="emailInput" type="email" value="buyer@example.com" />
+            </label>
+            <label>
+              <span>Order Reference</span>
+              <input id="orderReferenceInput" type="text" value="ORDER-1001" />
+            </label>
+          </div>
+
+          <label class="block-field">
+            <span>Description</span>
+            <input id="descriptionInput" type="text" value="Checkout test from example store" />
+          </label>
+
+          <div class="market-summary" id="marketSummary"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Flow A</p>
+              <h2>SDK Checkout</h2>
+            </div>
+            <span class="status-chip">Dynamic modal</span>
+          </div>
+
+          <p class="panel-copy">
+            Discovers market-supported payment methods first, creates the payment intent with those allowed methods, then opens the shipped HelaCore SDK modal with the returned <code>client_secret</code> and <code>checkout_key</code>.
+          </p>
+
+          <ol class="steps-list">
+            <li>Create payment intent with <code>country</code> and <code>currency</code>.</li>
+            <li>Return <code>client_secret</code> and <code>checkout_key</code> to frontend.</li>
+            <li>Open the SDK modal and let HelaCore use <code>checkout_key</code> plus <code>client_secret</code> for provider lookup, confirmation, and redirect handling using the app redirect URL configured in HelaCore.</li>
+          </ol>
+
+          <button class="action-button" id="sdkButton">Create Intent and Open SDK</button>
+          <div class="result-card" id="sdkResult">SDK flow has not started yet.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Flow B</p>
+              <h2>Custom Checkout</h2>
+            </div>
+            <span class="status-chip alt">Manual confirm</span>
+          </div>
+
+          <p class="panel-copy">
+            Discovers market-supported methods before create, then confirms the exact intent-bound payment method manually.
+            You can also switch this flow to manual capture so the example app shows an <code>authorized</code> charge
+            first, then captures it later.
+          </p>
+
+          <fieldset class="method-prefs" id="methodPreferences">
+            <legend>Allowed payment methods</legend>
+            <div class="feed-meta">Loading supported methods for this market…</div>
+          </fieldset>
+
+          <label class="block-field">
+            <span>Capture method</span>
+            <select id="captureMethodSelect">
+              <option value="automatic" selected>Automatic capture</option>
+              <option value="manual">Manual capture</option>
+            </select>
+          </label>
+
+          <div class="feed-meta">
+            Manual capture is best for testing the charge lifecycle. Some gateways may still fall back to automatic
+            capture if they do not support authorization-only flows.
+          </div>
+
+          <button class="action-button secondary" id="customCreateButton">Create Custom Intent</button>
+
+          <div class="result-card" id="customIntentResult">Create an intent to load payment methods.</div>
+
+          <div id="customMethodsContainer" class="hidden">
+            <div class="subsection-header">
+              <h3>Available payment methods</h3>
+              <button class="link-button" id="refreshMethodsButton">Refresh methods</button>
+            </div>
+            <div id="methodOptions" class="method-options"></div>
+            <div id="dynamicFields" class="dynamic-fields hidden"></div>
+
+            <button class="action-button" id="customConfirmButton">Confirm Custom Payment</button>
+            <div class="result-card" id="customConfirmResult">Select a method after the intent is created.</div>
+            <button class="action-button secondary hidden" id="captureAuthorizedButton">Capture Authorized Payment</button>
+            <div class="result-card hidden" id="chargeResult"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-tall">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Observability</p>
+              <h2>Webhook Feed</h2>
+            </div>
+            <button class="link-button" id="refreshWebhookButton">Refresh</button>
+          </div>
+          <div class="feed-list" id="webhookFeed">No webhook events received yet.</div>
+        </section>
+
+        <section class="panel panel-tall panel-wide">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Trace</p>
+              <h2>Activity Log</h2>
+            </div>
+            <button class="link-button" id="clearLogButton">Clear</button>
+          </div>
+          <div class="feed-list" id="activityLog"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/sdk/v1/helacore.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

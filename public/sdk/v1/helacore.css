@@ -1,0 +1,378 @@
+/**
+ * HelaCore SDK Styles
+ * 
+ * This file contains all styles for the HelaCore payment modal.
+ * Styles are also embedded in helacore.js for zero-dependency usage.
+ * 
+ * Customization:
+ * Override these CSS variables to customize the appearance:
+ * 
+ * --helacore-primary: #3b82f6;
+ * --helacore-primary-hover: #2563eb;
+ * --helacore-text: #1f2937;
+ * --helacore-text-muted: #6b7280;
+ * --helacore-border: #e5e7eb;
+ * --helacore-bg: #ffffff;
+ * --helacore-bg-muted: #f9fafb;
+ */
+
+:root {
+  --helacore-primary: #3b82f6;
+  --helacore-primary-hover: #2563eb;
+  --helacore-primary-light: #eff6ff;
+  --helacore-text: #1f2937;
+  --helacore-text-muted: #6b7280;
+  --helacore-text-light: #9ca3af;
+  --helacore-border: #e5e7eb;
+  --helacore-bg: #ffffff;
+  --helacore-bg-muted: #f9fafb;
+  --helacore-success: #10b981;
+  --helacore-error: #dc2626;
+  --helacore-error-bg: #fef2f2;
+  --helacore-error-border: #fecaca;
+  --helacore-radius: 12px;
+  --helacore-radius-sm: 8px;
+}
+
+/* Overlay */
+.helacore-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  animation: helacore-fade-in 0.2s ease-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.helacore-fade-out {
+  animation: helacore-fade-out 0.2s ease-out forwards;
+}
+
+@keyframes helacore-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes helacore-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Modal */
+.helacore-modal {
+  background: var(--helacore-bg);
+  border-radius: var(--helacore-radius);
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  animation: helacore-slide-up 0.3s ease-out;
+}
+
+@keyframes helacore-slide-up {
+  from { 
+    transform: translateY(20px); 
+    opacity: 0; 
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+/* Header */
+.helacore-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--helacore-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.helacore-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--helacore-text);
+}
+
+.helacore-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--helacore-text-light);
+  padding: 0;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.helacore-close:hover {
+  color: var(--helacore-text-muted);
+}
+
+/* Amount Section */
+.helacore-amount {
+  padding: 20px 24px;
+  background: var(--helacore-bg-muted);
+  text-align: center;
+}
+
+.helacore-amount-label {
+  font-size: 14px;
+  color: var(--helacore-text-muted);
+  margin-bottom: 4px;
+}
+
+.helacore-amount-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--helacore-text);
+}
+
+/* Content */
+.helacore-content {
+  padding: 24px;
+}
+
+.helacore-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--helacore-text);
+  margin-bottom: 12px;
+}
+
+/* Provider Selection */
+.helacore-providers {
+  display: grid;
+  gap: 8px;
+}
+
+.helacore-provider {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid var(--helacore-border);
+  border-radius: var(--helacore-radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--helacore-bg);
+}
+
+.helacore-provider:hover {
+  border-color: var(--helacore-primary);
+  background: var(--helacore-primary-light);
+}
+
+.helacore-provider.selected {
+  border-color: var(--helacore-primary);
+  background: var(--helacore-primary-light);
+}
+
+.helacore-provider-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--helacore-radius-sm);
+  background: var(--helacore-bg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.helacore-provider-name {
+  font-weight: 500;
+  color: var(--helacore-text);
+}
+
+.helacore-provider-check {
+  margin-left: auto;
+  color: var(--helacore-primary);
+  display: none;
+  font-weight: bold;
+}
+
+.helacore-provider.selected .helacore-provider-check {
+  display: block;
+}
+
+/* Form */
+.helacore-form {
+  margin-top: 20px;
+}
+
+.helacore-input-group {
+  margin-bottom: 16px;
+}
+
+.helacore-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--helacore-text);
+  margin-bottom: 6px;
+}
+
+.helacore-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--helacore-border);
+  border-radius: var(--helacore-radius-sm);
+  font-size: 16px;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.helacore-input:focus {
+  outline: none;
+  border-color: var(--helacore-primary);
+}
+
+.helacore-input::placeholder {
+  color: var(--helacore-text-light);
+}
+
+/* Buttons */
+.helacore-btn {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--helacore-radius-sm);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.helacore-btn-primary {
+  background: var(--helacore-primary);
+  color: #ffffff;
+}
+
+.helacore-btn-primary:hover {
+  background: var(--helacore-primary-hover);
+}
+
+.helacore-btn-primary:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* Processing */
+.helacore-processing {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.helacore-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--helacore-border);
+  border-top-color: var(--helacore-primary);
+  border-radius: 50%;
+  animation: helacore-spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes helacore-spin {
+  to { transform: rotate(360deg); }
+}
+
+.helacore-processing-text {
+  font-size: 16px;
+  color: var(--helacore-text);
+  margin-bottom: 8px;
+}
+
+.helacore-processing-hint {
+  font-size: 14px;
+  color: var(--helacore-text-muted);
+}
+
+/* Result Screens */
+.helacore-result {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.helacore-result-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.helacore-result-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--helacore-text);
+  margin-bottom: 8px;
+}
+
+.helacore-result-message {
+  font-size: 14px;
+  color: var(--helacore-text-muted);
+  margin-bottom: 24px;
+}
+
+/* Error */
+.helacore-error {
+  padding: 12px 16px;
+  background: var(--helacore-error-bg);
+  border: 1px solid var(--helacore-error-border);
+  border-radius: var(--helacore-radius-sm);
+  color: var(--helacore-error);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Footer */
+.helacore-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--helacore-border);
+  text-align: center;
+}
+
+.helacore-secured {
+  font-size: 12px;
+  color: var(--helacore-text-light);
+  display: inline-flex;
+  align-items: center;
+}
+
+.helacore-secured svg {
+  margin-right: 4px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .helacore-modal {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+  
+  .helacore-content {
+    padding: 20px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .helacore-modal.helacore-dark {
+    --helacore-bg: #1f2937;
+    --helacore-bg-muted: #374151;
+    --helacore-text: #f9fafb;
+    --helacore-text-muted: #9ca3af;
+    --helacore-text-light: #6b7280;
+    --helacore-border: #374151;
+    --helacore-primary-light: rgba(59, 130, 246, 0.2);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "helacore-example-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone merchant example app for testing HelaCore custom and SDK payment-intent integrations",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
