@@ -6,7 +6,7 @@
  *   const handler = HelaCore.setup({
  *     key: 'key_checkout_identifier_from_create_response',
  *     clientSecret: 'pi_xxx_secret_xxx',
- *     amount: 10000,
+ *     amount: 100,
  *     currency: 'KES',
  *     email: 'customer@example.com',
  *     onSuccess: function(response) { ... },
@@ -688,7 +688,7 @@
         minimumFractionDigits: 0,
         maximumFractionDigits: 2,
       });
-      return formatter.format(amount / 100);
+      return formatter.format(amount);
     }
 
     /**

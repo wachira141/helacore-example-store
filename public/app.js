@@ -135,14 +135,13 @@ async function refreshMarketMethods() {
 function renderMarketSummary() {
   const market = getSelectedMarket();
   const amount = Number(elements.amountInput.value || 0);
-  const minorAmount = toMinorUnits(amount, market.currency);
   const supportedMethods = state.marketMethods.map((method) => labelForMethod(method.type)).join(', ') || 'Loading...';
 
   elements.marketSummary.innerHTML = `
     <strong>${market.countryLabel} / ${market.currencyLabel} checkout</strong>
     <div class="feed-meta">Country: <code>${market.country}</code> · Currency: <code>${market.currency}</code></div>
     <div>Customer-facing amount: <code>${formatDisplayAmount(amount, market.currency)}</code></div>
-    <div>Sent to HelaCore as minor units: <code>${minorAmount}</code></div>
+    <div>Sent to HelaCore API as major units: <code>${formatApiAmount(amount, market.currency)}</code></div>
     <div>Market-supported methods: <code>${escapeHtml(supportedMethods)}</code></div>
   `;
 }
@@ -811,10 +810,9 @@ function buildPaymentMethodPayload(selectedMethod) {
   return paymentMethod;
 }
 
-function toMinorUnits(amount, currency) {
-  const zeroDecimalCurrencies = new Set(['UGX']);
-  const decimals = zeroDecimalCurrencies.has(currency) ? 0 : 2;
-  return Math.round(Number(amount || 0) * Math.pow(10, decimals));
+function formatApiAmount(amount, currency) {
+  const decimals = currency === 'UGX' ? 0 : 2;
+  return Number(amount || 0).toFixed(decimals);
 }
 
 function formatDisplayAmount(amount, currency) {

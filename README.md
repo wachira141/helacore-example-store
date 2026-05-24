@@ -111,4 +111,4 @@ data/webhooks.ndjson
 
 - The browser or SDK uses the public `checkout_key` returned by payment intent creation, and the `client_secret` scopes that request to one payment intent.
 
-- Amounts entered in the UI are customer-facing amounts. The server converts them to minor units before calling HelaCore.
+- Amounts entered in the UI are customer-facing major-unit amounts. The server sends those values to HelaCore unchanged.

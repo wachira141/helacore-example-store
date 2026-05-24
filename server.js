@@ -127,14 +127,14 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const market = normalizeMarket(body);
       const orderReference = body.orderReference || `SDK-${Date.now()}`;
-      const amountMinor = toMinorUnits(body.amount, market.currency);
+      const amount = parseMajorUnitAmount(body.amount);
       const selectedTypes = normalizePaymentMethodTypes(body.paymentMethodTypes);
 
       const paymentIntent = await helacoreRequest('/payment-intents', {
         method: 'POST',
         useApiKey: true,
         body: {
-          amount: amountMinor,
+          amount,
           currency: market.currency,
           country: market.country,
           payment_method_types: selectedTypes.length > 0 ? selectedTypes : undefined,
@@ -163,14 +163,14 @@ const server = http.createServer(async (req, res) => {
       const body = await readJsonBody(req);
       const market = normalizeMarket(body);
       const orderReference = body.orderReference || `CUSTOM-${Date.now()}`;
-      const amountMinor = toMinorUnits(body.amount, market.currency);
+      const amount = parseMajorUnitAmount(body.amount);
       const selectedTypes = normalizePaymentMethodTypes(body.paymentMethodTypes);
 
       const paymentIntent = await helacoreRequest('/payment-intents', {
         method: 'POST',
         useApiKey: true,
         body: {
-          amount: amountMinor,
+          amount,
           currency: market.currency,
           country: market.country,
           capture_method: body.captureMethod === 'manual' ? 'manual' : 'automatic',
@@ -407,15 +407,13 @@ function normalizePaymentMethodTypes(types) {
   return selected;
 }
 
-function toMinorUnits(amountInput, currency) {
+function parseMajorUnitAmount(amountInput) {
   const amount = Number(amountInput);
   if (!Number.isFinite(amount) || amount <= 0) {
     throw httpError(400, 'Amount must be greater than 0');
   }
 
-  const zeroDecimalCurrencies = new Set(['UGX']);
-  const decimals = zeroDecimalCurrencies.has(String(currency).toUpperCase()) ? 0 : 2;
-  return Math.round(amount * Math.pow(10, decimals));
+  return amount;
 }
 
 async function helacoreRequest(endpoint, options = {}) {
